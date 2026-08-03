@@ -1,7 +1,5 @@
-import {
-	getSupportedThinkingLevels,
-	type ModelThinkingLevel,
-} from "@earendil-works/pi-ai";
+import type { ThinkingLevel } from "@earendil-works/pi-agent-core";
+import { getSupportedThinkingLevels } from "@earendil-works/pi-ai/compat";
 import {
 	getSettingsListTheme,
 	type ExtensionAPI,
@@ -22,7 +20,7 @@ export default function thinkingExtension(pi: ExtensionAPI) {
 				return;
 			}
 
-			const thinkingLevels: ModelThinkingLevel[] = ctx.model
+			const thinkingLevels: ThinkingLevel[] = ctx.model
 				? getSupportedThinkingLevels(ctx.model)
 				: ["off"];
 
@@ -46,7 +44,7 @@ export default function thinkingExtension(pi: ExtensionAPI) {
 					3,
 					getSettingsListTheme(),
 					(_id, value) => {
-						pi.setThinkingLevel(value as ModelThinkingLevel);
+						pi.setThinkingLevel(value as ThinkingLevel);
 						const applied = pi.getThinkingLevel();
 						if (applied !== value) {
 							ctx.ui.notify(
